@@ -4,7 +4,8 @@
    3) انسخ الرابط اللي آخره /exec وحطه في التطبيق ← ⚙️ الإعدادات
    4) عشان قراية الإيصالات: Services (الخدمات) ➕ ← Drive API ← Add */
 
-const TOKEN = 'ihab-aqsati';   // لو غيّرتها هنا غيّرها في التطبيق كمان
+// كلمة السر مش مكتوبة هنا: Project Settings ← Script Properties ← TOKEN
+const TOKEN = PropertiesService.getScriptProperties().getProperty('TOKEN');
 
 const TX = 'الأقساط', MET = 'طرق الدفع', SUM = 'ملخص شهري';
 const TX_HEAD = ['ID', 'التاريخ', 'العميل', 'المبلغ', 'طريقة الدفع', 'ملاحظة', 'اتسجل في', 'method_id', 'الصور', 'photos'];
@@ -14,7 +15,7 @@ function doGet() { setup_(); folder_(); return out_({ ok: true, msg: 'أقساط
 
 function doPost(e) {
   let b; try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: 'bad json' }); }
-  if (b.token !== TOKEN) return out_({ ok: false, error: 'wrong token' });
+  if (!TOKEN || b.token !== TOKEN) return out_({ ok: false, error: 'wrong token' });
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     setup_();
